@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.1.1 — 2026-11-28
+
+- Spec loader strictness: `task_from_dict` now validates a step's
+  `critical` and `segment` fields as strictly as `tokens`. `critical`
+  must be a boolean (a string like `"false"` previously coerced to
+  `True`); `segment` must be an integer (floats were silently
+  truncated, and NaN raised a raw `ValueError` instead of `SpecError`).
+  A non-list `checkpoints` value likewise raises `SpecError` instead of
+  a raw `TypeError`. Well-formed specs are unaffected.
+
 ## 0.1.0 — 2026-11-05
 
 Initial release.

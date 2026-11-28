@@ -112,16 +112,25 @@ def task_from_dict(raw: object, where: str = "task") -> Task:
         tokens = rs.get("tokens")
         if not isinstance(tokens, int) or isinstance(tokens, bool):
             raise SpecError(f"task {name!r} step {i}: 'tokens' must be an integer")
+        critical = rs.get("critical", False)
+        if not isinstance(critical, bool):
+            raise SpecError(f"task {name!r} step {i}: 'critical' must be a boolean")
+        segment = rs.get("segment", 0)
+        if not isinstance(segment, int) or isinstance(segment, bool):
+            raise SpecError(f"task {name!r} step {i}: 'segment' must be an integer")
         steps.append(
             Step(
                 tokens=tokens,
-                critical=bool(rs.get("critical", False)),
-                segment=int(rs.get("segment", 0)),
+                critical=critical,
+                segment=segment,
                 label=str(rs.get("label", "")),
             )
         )
+    raw_checkpoints = raw.get("checkpoints", [])
+    if not isinstance(raw_checkpoints, list):
+        raise SpecError(f"task {name!r}: 'checkpoints' must be a list")
     checkpoints: list[Checkpoint] = []
-    for j, rc in enumerate(raw.get("checkpoints", [])):
+    for j, rc in enumerate(raw_checkpoints):
         if not isinstance(rc, dict):
             raise SpecError(f"task {name!r} checkpoint {j}: expected an object")
         at = rc.get("at_step")

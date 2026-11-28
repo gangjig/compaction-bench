@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "compaction-bench"
-version = "0.1.0"
+version = "0.1.1"
 description = "Compare agent context-compaction strategies on the same traces: success rate, peak context, and token cost."
 readme = "README.md"
 requires-python = ">=3.10"
